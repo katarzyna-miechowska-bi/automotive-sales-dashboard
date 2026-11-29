@@ -1,225 +1,159 @@
-# 🚗 Automotive Sales Dashboard | Power BI
+# Automotive Sales Performance Dashboard (Power BI)
 
-## 📌 Project Overview
+An interactive Power BI report that answers one business question:
 
-The Automotive Sales Dashboard is an end-to-end Business Intelligence solution built in Power BI to analyze sales performance, dealer efficiency, market trends, and customer behavior in the automotive industry.
+> **How are sales, pricing and dealer performance evolving, and where should the business focus next?**
 
-The project transforms raw transactional data into an interactive analytical solution that supports business decision-making through KPIs, trends, and performance insights.
+**Audience:** Executive Management, Sales Directors, Dealer Network Managers  
+**Period:** 2022–2023 · **Tool:** Power BI Desktop (DAX, Power Query) · **Data:** Kaggle "Car Sales Report" (23,906 transactions)
 
----
-
-## 🎯 Business Objective
-
-The goal of this project was to answer key business questions:
-
-- How is vehicle sales performance evolving over time?
-- Which dealers generate the highest revenue?
-- What market segments drive the most sales?
-- How do pricing strategies impact market share?
-- Who are the most valuable customers?
-- Which areas require strategic business actions?
+**Live report:** [Open the interactive report](https://app.powerbi.com/view?r=eyJrIjoiYTUwMjIwZWItNTJlYy00N2Q3LTljODctZjg1MTliZDg5Mzg1IiwidCI6IjNkZmU5YWI2LTgxYmYtNDkxYy1iNjcwLTAxYzgyNGEwOWUxOSJ9)
 
 ---
 
-## 📊 Dataset
+## Screenshots
 
-The analysis is based on automotive sales transaction data covering 2022–2023.
+|Landing|Sales Overview|
+|-|-|
+|![Landing](screenshots/01_landing.png)|![Sales Overview](screenshots/02_sales_overview.png)|
 
-The dataset includes approximately **23.9K vehicle sales transactions** and contains information about:
+|Market Analytics|Customer & Dealer Insights|
+|-|-|
+|![Market Analytics](screenshots/03_market_analytics.png)|![Customer & Dealer Insights](screenshots/04_customer_dealer_insights.png)|
 
-- Vehicle sales transactions
-- Dealers and regions
-- Vehicle brands and segments
-- Customer demographics
-- Pricing and revenue data
-- Market performance indicators
-
----
-
-## 🛠️ Tools & Technologies
-
-- Power BI
-- Power Query (ETL)
-- DAX (Data Analysis Expressions)
-- Data Modeling (Star Schema)
-- Excel
-- Data Visualization & Business Storytelling
+|Dealer Performance (drill-down)|Recommendations|
+|-|-|
+|![Dealer Performance](screenshots/05_dealer_performance.png)|![Recommendations](screenshots/06_recommendations.png)|
 
 ---
 
-## 📐 Data Model
+## Key findings
 
-The data model follows a Star Schema design optimized for analytical reporting and time intelligence calculations.
+|Area|Finding|
+|-|-|
+|**Sales**|Total sales **$671.5M** from 23,906 cars, average price **$28.1K**. 2023 vs 2022: sales **+23.6%** ($371.2M vs $300.3M), units **+24.6%**, average price **−0.8%**. Growth was volume-driven.|
+|**Momentum**|YoY sales growth slowed during 2023: Q1 +25.8%, **Q2 +36.0%**, Q3 +22.2%, **Q4 +17.1%**.|
+|**Brands**|Top 5 brands hold **31.1%** of sales (Chevrolet, Ford, Dodge, Oldsmobile, Mercedes-B): the market is fragmented.|
+|**Body styles**|SUV is the largest segment (**26.7%** of units) and the cheapest (**$26.8K** average price). 16 of 27 brands sell SUVs below the segment average.|
+|**Dealers**|28 dealers. The top dealer holds 5.6% of sales and **20 dealers** are needed to reach 80% (low concentration). The network is **two-tier**: about 10 dealers sell roughly twice as much as the other 18 (lower tier = $315.6M, 47% of sales).|
+|**Regions**|Austin leads with 17.5% ($117.2M); the other six regions range from $87.1M to $106.4M.|
+|**Buyers**|18.4K buyer profiles with reported income; median income $880K (male $910K, female $780K).|
+|**Data quality**|**22% of records** (5,273) have an annual income of exactly $13,500, a default value. They are excluded from income KPIs.|
 
-The FACT_Sales table contains transactional sales data at the granular level and is connected to supporting dimension tables such as:
+### Recommendations (scenarios, not forecasts)
 
-* Calendar
-* Company
-* Body Style
-
-The model enables efficient filtering, KPI calculations, market share analysis, and time intelligence reporting.
-
-![Data Model](images/data-model.png)
-
----
-
-## 🧮 Key DAX Measures
-
-### Customer Affordability Index
-
-Measures the percentage of customers whose annual income is sufficient to purchase vehicles at the average market price.
-
-### YoY Sales Growth %
-
-Measures year-over-year sales performance using Time Intelligence calculations.
-
-### Market Share %
-
-Calculates the sales contribution of selected brands, dealers, or body styles relative to the total market.
-
-### Pareto Revenue %
-
-Calculates cumulative revenue contribution to identify the dealers generating 80% of total sales.
+1. **Growth slowed after Q2.** Set volume targets and run campaigns for the weakest periods. If Q4 had kept the Q2 growth rate, Q4 2023 would have been about $21.7M higher (upper bound).
+2. **Two-tier dealer network.** Support lower-tier dealers with marketing and incentives. +10% on lower-tier sales ≈ +$32M (+4.7% of total); +20% ≈ +$63M (+9.4%).
+3. **SUV pricing.** Review pricing of SUV brands below the segment average. Closing the gap ≈ +$10.3M (+1.5% of total sales); a flat +$1K per SUV ≈ +$6.4M (+0.9%). Constant volume assumed, demand elasticity ignored.
 
 ---
 
-# 📈 Dashboard Structure
+## Report pages
 
-## 1️⃣ Report Intro & Navigation
-An interactive landing page providing an overview of the report structure, target audience (Executive Management, Sales Directors, Dealer Network Managers), and direct navigation to key analytic sections.
+|Page|Purpose|
+|-|-|
+|**Landing**|Entry point and navigation|
+|**Sales Overview**|KPIs, monthly trend 2022 vs 2023, volume vs price drivers, top 5 brands|
+|**Market Analytics**|Brand positioning (price vs units share), body style share and prices, SUV price gap by brand|
+|**Customer & Dealer Insights**|Buyer profiles, income, sales by region, top 5 dealers|
+|**Dealer Performance**|Drill-down: Pareto analysis, cumulative share, dealer segmentation. Open it with a right-click on a region bar → Drill through (see the note on the Landing page)|
+|**Recommendations**|Three insights with scenario impact, KPIs, owner and priority|
+|**Methodology**|Data source, definitions, assumptions, limitations, data-quality KPIs|
+|Tooltip pages|Context for the KPI cards and the gender donut|
 
----
-
-## 2️⃣ Sales Overview
-High-level view of overall business performance and growth drivers.
-
-**Key KPIs:**
-- Total Sales ($671.5M)
-- Total Vehicles Sold (23.9K)
-- Average Vehicle Price ($28.1K)
-- Year-over-Year (YoY) Sales Growth (+123.6%)
-
-**Analysis Included:**
-- Monthly sales trends with seasonality patterns
-- Sales Growth Drivers: Volume vs. Price analysis
-- Top 5 Companies by Sales Value (led by Chevrolet at $47.2M)
+A time slicer (quarter) works on the main pages; YoY measures react to it. Number formats follow the viewer's browser locale (for example 23,906 or 23 906).
 
 ---
 
-## 3️⃣ Market Analytics
-Market positioning, competitive performance, and brand distribution analysis.
+## Data
 
-**Key KPIs:**
-- Top Dealer Market Share (5.6%)
-- Market Average Price ($28K)
-- Market Activity Growth (124.6%)
+* **Source:** *Car Sales Report* by Vasu Avasthi, Kaggle: [https://www.kaggle.com/datasets/missionjee/car-sales-report](https://www.kaggle.com/datasets/missionjee/car-sales-report)
+* **License:** Apache License 2.0 ([https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0))
+* **Coverage per Kaggle:** United States, 01/01/2022 – 12/30/2023. The file itself spans 2 Jan 2022 – 31 Dec 2023.
+* **File:** `Car Sales.xlsx - car_data.csv`: 16 columns, 23,906 rows, one row = one car sold.
+* **Scope in the file:** 28 dealers, 7 sales regions, 30 brands. The dataset description speaks of "global" car sales, but the file covers 7 regions.
 
-**Analysis Included:**
-- Competitive positioning across time periods, dealers, and body styles
-- Market Share by Body Style (led by Hatchback at 22.3% and SUV at 20.9%)
-- Selected Brand vs. Market Average Price by Body Style
+**Changes made to the data** (Power Query): typed the date column, added `Customer Key`, `Income Is Default`, `Income Reported`; removed columns not used in the report, including customer names and phone numbers.
 
 ---
 
-## 4️⃣ Customer & Dealer Insights
-Analysis of customer demographics, regional performance, and purchasing power.
+## Data model
 
-**Key KPIs:**
-- Number of Customers (3,022)
-- Cars per Customer (7.9)
-- Average Vehicle Price ($28.09K)
-- Average Spend per Customer ($222K)
+A simplified star schema built for a single flat CSV:
 
-**Analysis Included:**
-- Customer Distribution by Gender and Average Annual Income by Gender
-- Customer Affordability Index (highlighting that only 3.4% of customers whose annual income allows purchasing offered vehicles)
-- Total Sales by Dealer Region (led by Austin at $117.2M)
-- Top 5 Dealers by Total Sales
+```
+Calendar (1) ───────► (*) FACT_Sales (*) ◄─────── (1) DIM_Company
+   Date                    Fact_Date                    Company
+                           Company_Clean
 
----
+_Measures      (measure table)
+TopN Selector  (disconnected parameter table for the Top N dealers slicer)
+```
 
-## 5️⃣ Dealer Performance Analysis (Regional)
-Dealer benchmarking, revenue concentration, and Pareto distribution analysis.
-
-**Key KPIs & Insights:**
-- Total Sales ($671.5M)
-- Average Sales per Dealer ($24.0M)
-- Median Sales per Dealer ($17.7M)
-- Top Dealer Revenue Share (5.6%)
-- Top 5 Share (27%)
-- **Revenue Concentration (Pareto Analysis):** Exactly 21 dealers generate 80% of total sales, indicating a diversified but unevenly distributed performance structure.
+* Relationships are one-to-many, single direction. Automatic date/time is switched off; `Calendar` is the dedicated date table.
+* Dealer and buyer attributes stay in the fact table (one source file, no customer ID), so there are no dealer or customer dimensions. In a production setup I would add `Dim_Product` and `Dim_Dealer`.
+* **76 measures**, all in use.
 
 ---
 
-## 6️⃣ Recommendations
-Actionable, data-driven strategies derived directly from report insights:
+## Methodology highlights
 
-*   **Insight #1: Very low customer affordability despite high average income**
-    *   *Recommendation:* Introduce targeted financing options (e.g., leasing or installments) to improve affordability for customers with limited purchasing power.
-    *   *Expected Impact:* +10-15% sales uplift within 6-9 months.
-*   **Insight #2: Uneven sales performance among top dealers across regions**
-    *   *Recommendation:* Increase marketing support and performance-based incentives for underperforming top dealers to reduce regional sales gaps.
-    *   *Expected Impact:* +5-10% total sales increase within 3-6 months.
-*   **Insight #3: Suboptimal price-to-market-share positioning within the SUV body style segment**
-    *   *Recommendation:* Adjust pricing for SUV models with low market share to improve competitiveness within the segment.
-    *   *Expected Impact:* +3-3 pp market share increase within 6-9 months.
+* **YoY logic that survives the slicer.** The previous-year value shifts exactly the selected dates back by one year, so the card works for a year, a quarter or a month:
 
----
+```dax
+Sales PY =
+VAR SelYear = [Selected Year]
+VAR PYDates =
+    SELECTCOLUMNS (
+        CALCULATETABLE ( VALUES ( Calendar[Date] ), Calendar[Year] = SelYear ),
+        "Date", EDATE ( Calendar[Date], -12 )
+    )
+RETURN
+    CALCULATE ( [Total Sales], REMOVEFILTERS ( Calendar ), TREATAS ( PYDates, Calendar[Date] ) )
+```
 
-# 📊 Key Business Insights Summary
+* **Pareto / cumulative share** is computed on all dealers (`ALL`), so Top N slicers do not distort shares:
 
-- Total sales exceeded **$671.5M** with a massive YoY growth of **+123.6%**.
-- Revenue concentration analysis shows a healthy network structure where **21 dealers secure 80% of total revenue**.
-- The Hatchback (22.25%) and SUV (20.91%) segments dominate total market share.
-- Severe affordability constraint identified: only **3.4%** of target customers can comfortably afford outright vehicle purchases without financing structures.
+```dax
+Dealer Rank = RANKX ( ALL ( FACT_Sales[Dealer_Name] ), [Total Sales], , DESC, DENSE )
 
----
+Dealer Share % =
+DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( FACT_Sales[Dealer_Name] ) ) )
+```
 
-# 🧠 Skills Demonstrated
+* **Lower-tier dealers:** dealers with sales below the average per dealer ($24.0M); 18 of 28.
+* **Buyer profile (estimate):** unique combination of name + gender + annual income. The source has no customer ID.
+* **Income KPIs** use `Income Reported`, which excludes the default $13,500 (22% of records):
 
-*   **Data Preparation:** Data cleaning, transformation, and Power Query ETL processing.
-*   **Data Modeling:** Fact and dimension table separation utilizing an optimized Star Schema.
-*   **DAX & Analytics:** Time intelligence calculations (YoY Growth), dynamic KPI cards, and Pareto revenue concentration formatting.
-*   **Data Visualization:** Interactive UX/UI dashboard design, conditional formatting, and strategic business storytelling.
+```dax
+Median Income (reported) = MEDIAN ( FACT_Sales[Income Reported] )
+```
 
----
-
-# 📷 Dashboard Preview
-
-### Landing Page
-![Landing Page](images/landing-page.png)
-
-### Sales Overview
-![Sales Overview](images/sales-overview.png)
-
-### Market Analytics
-![Market Analytics](images/market-analytics.png)
-
-### Customer & Dealer Insights
-![Customer Insights](images/customer-dealer-insights.png)
-
-### Dealer Performance Analysis Drill-Down
-![Dealer Performance](images/dealer-performance.png)
-
-### Recommendations
-![Recommendations](images/recommendations.png)
+* **Top 5 brands** are calculated dynamically with `TOPN`, not from a hard-coded list.
+* KPI measures return numbers (formatted in the model) instead of `FORMAT()` text, so cards and charts format consistently. A few text measures remain for labels and commentary.
 
 ---
 
-## 🔗 Project Links
+## Limitations
 
-**Power BI Dashboard:** [https://app.powerbi.com/view?r=eyJrIjoiYTUwMjIwZWItNTJlYy00N2Q3LTljODctZjg1MTliZDg5Mzg1IiwidCI6IjNkZmU5YWI2LTgxYmYtNDkxYy1iNjcwLTAxYzgyNGEwOWUxOSJ9]
-
-**GitHub Repository:** [https://github.com/katarzyna-miechowska-bi/automotive-sales-dashboard]
-
----
-
-## 📬 Contact
-
-Feel free to connect with me on LinkedIn to discuss this project or opportunities in Data Analytics / Business Intelligence.
+* The data looks **synthetic or historical**: it contains brands discontinued before 2022 (Oldsmobile, Plymouth, Pontiac) and 18 dealers with almost identical sales.
+* **Buyer profile** is an estimate; two people with the same name, gender and income count as one.
+* **Sales region** is a transaction attribute, not the dealer's location (every dealer sells in all 7 regions).
+* **Scenarios** in Recommendations assume constant volume and ignore demand elasticity.
+* The affordability threshold (price above 35% of annual income) is an assumption.
 
 ---
 
-## ⭐ Portfolio Project
+## Repository structure
 
-This project demonstrates an end-to-end Business Intelligence workflow, from raw data processing and modeling to interactive dashboard development and business insights generation.
+```
+.
+├── README.md
+└── screenshots/
+    ├── 01_landing.png
+    ├── 02_sales_overview.png
+    ├── 03_market_analytics.png
+    ├── 04_customer_dealer_insights.png
+    ├── 05_dealer_performance.png
+    └── 06_recommendations.png
+```
